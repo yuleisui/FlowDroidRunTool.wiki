@@ -15,23 +15,42 @@ Full list of file dependencies with targets to compile using **Apache Ant**:
 ## Building FlowDroid Run Tool
 Clone this repository: <https://github.com/yuleisui/FlowDroidRunTool>
 ### Compiling with Apache ant
-From the repository, copy `ant.settings.template` to `ant.settings` and modify each field to reference the location of the file dependencies. Compile using the command `ant jar`, which will generate the class files for this project and package this into a Java archive (`.jar`) file.
+From the repository, copy `ant.settings.template` to `ant.settings` and modify each field to reference the location of the file dependencies. Compile using the command `ant jar`, which will generate the class files for this project and package them into a Java archive (`.jar`) file.
 
 ## Using the tool
-The FlowDroid Run Tool only provides a command line interface, one method to use the tool is to run the command `java`
- and specifying the `main` function class `flowdroid.runtool.Entry`. There are 3 compulsory arguments passed into the entry class respectively as, the Android application package to be analyzed, the directory containing the Android SDK platforms tool (see Android SDK manager <https://developer.android.com/studio/intro/update.html#sdk-manager>) and the command to use.
+The FlowDroid Run Tool only provides a command line interface, one method to use the tool is to run the command `java` with all the appropriate `.jar` files and specifying the `main` function class `flowdroid.runtool.Entry`. See the **Example Usage** section for more details. There are 3 compulsory arguments passed into the entry class respectively as, the Android application package to be analyzed, the directory containing the Android SDK platforms tool (see Android SDK manager <https://developer.android.com/studio/intro/update.html#sdk-manager>) and the command to use.
 
 The program supports 3 commands, `compare`, `determineoption` and `run`, each with different compulsory / optional arguments.
 
-`compare`:
+### compare
+Compulsory argument: `option_file`
+Optional arguments: `--reportallflows` `--log log_file` 
+The format for `option_file` are pairs of lines for each different option to be run in the analysis, where the first line is a name for the configuration followed by the second line, which is a set of parameters to change the configuration of analysis on the file. The first set of options specified in `option_file` will be treated as a baseline when comparing other sets of analysis results such as which reported information leaks are missed in subsequent analyses or which ones were reported that are not present in the reported flows from the base set of results.
 
+Example:
+```
+No options
 
-`determineoption`:
+Some options
+--aliasflowins --nostatic
+Many options
+--implicit --nostatic --aplength 1 --nocallbacks --noexceptions --aliasflowins --notypechecking --callbackanalyzer fast
+```
 
-`run`:
-This command will run a FlowDroid analysis on an Android application (`.apk`) file. Additional arguments can be passed after this command to determine the configuration to run the analysis with.
+`--log log_file`: Writes output for analysis comparison to a file.
 
-## Example usage
+`--reportallflows`: Will include details of comparison of reported flows in output or log file.
+### determineoption
+Optional arguments: `--reportallflows` `--log log_file` 
+
+`--log log_file`: Writes output for analysis comparison to a file.
+
+The program will open the input `.apk` file to parse its resources and determine an appropriate configuration to analyze the application with FlowDroid.
+
+### run 
+This command will run a FlowDroid analysis on an Android application (`.apk`) file. Additional arguments can be passed after this command to determine the configuration to run the analysis with. See FlowDroid wiki / repository (<https://github.com/secure-software-engineering/soot-infoflow-android/wiki>) for possible arguments to use.
+
+## Example Usage
 
 _Compare_
 
@@ -44,5 +63,3 @@ _Determine Option_
 _Run_
 
 `java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms run --aliasflowins --nocallbacks`
-
-Acknowledgements
