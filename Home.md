@@ -54,12 +54,12 @@ This command will run a FlowDroid analysis on an Android application (`.apk`) fi
 
 _Compare_
 
-`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms compare options.txt --log compare_output.txt`
+`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar:libsvm.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms compare options.txt --log compare_output.txt`
 
 _Determine Option_
 
-`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms determineoption`
+`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar:libsvm.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms determineoption`
 
 _Run_
 
-`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms run --aliasflowins --nocallbacks`
+`java -Xmx8g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:axml-2.0.jar:flowdroid-run-tool.jar:libsvm.jar flowdroid.runtool.Entry APK_File.apk /home/user/AndroidSDK/platforms run --aliasflowins --nocallbacks`
